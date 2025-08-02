@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>書剣AI診断Bot</title>
+</head>
+<body>
+  <h1>書剣診断Bot</h1>
+  <textarea id="input" rows="4" cols="50" placeholder="今日の気分を教えてください"></textarea><br>
+  <button onclick="diagnose()">診断する</button>
+  <pre id="result"></pre>
+
+  <script>
+    async function diagnose() {
+      const input = document.getElementById("input").value;
+      const res = await fetch("/api/diagnose", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: input })
+      });
+      const data = await res.json();
+      document.getElementById("result").textContent = data.reply;
+    }
+  </script>
+</body>
+</html>

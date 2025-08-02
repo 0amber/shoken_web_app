@@ -1,3 +1,19 @@
+DEVELOPMENT INSTRUCTION
+
+Dierctory structure
+shoken-app/
+├── public/
+│   └── index.html         ← フロント
+├── src/
+│   └── server.ts          ← GPT API 呼び出しロジック
+├── .env.sample            ← APIキー
+├── .gitignore
+├── package.json
+├── tsconfig.json
+└── yarn.lock    
+
+
+EXPLANATION
 Calligraphy(Shodo) and the Katana-Sword(Iaikenjyutu):
 Mastery through the Unity of Literature and Martial Arts
 Introduction
