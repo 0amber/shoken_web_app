@@ -20,7 +20,7 @@ async function callGeminiAPI(userInput: string): Promise<string> {
           {
             role: 'user',
             parts: [
-              { text: `あなたは書道家であり剣士であり、癒しのアドバイザーです。ユーザーが「${userInput}」と言いました。適切な稽古法（書道・剣術・護身術）を簡潔に提案してください。` }
+              { text: userInput }
             ]
           }
         ]
@@ -34,13 +34,15 @@ async function callGeminiAPI(userInput: string): Promise<string> {
     }
   
     const data = await response.json();
+  
+    // Gemini API returns the response like this
     const replyText = data.candidates?.[0]?.content?.parts?.[0]?.text;
     if (!replyText) {
       throw new Error('No valid response from Gemini API');
     }
     return replyText;
   }
-  
+    
   
 
 app.post('/api/diagnose', async (req, res) => {
